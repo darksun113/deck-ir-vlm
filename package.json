@@ -4,6 +4,7 @@
   "description": "VLM layer for deck-ir: classify & cluster .pptx slides into editable HTML template layouts.",
   "license": "AGPL-3.0-only",
   "type": "module",
+  "packageManager": "pnpm@9.6.0",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

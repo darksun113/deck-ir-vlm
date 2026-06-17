@@ -21,12 +21,14 @@ jobs:
           repository: darksun113/deck-ir
           path: deck-ir
 
+      # Install pnpm directly (avoids corepack's signature-download failure on CI).
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-
-      - name: Enable corepack
-        run: corepack enable
 
       - name: Build deck-ir (dependency)
         working-directory: deck-ir
