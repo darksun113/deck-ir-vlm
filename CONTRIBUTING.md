@@ -8,18 +8,16 @@ Thanks for your interest in improving `deck-ir-vlm`. Contributions of all kinds 
 
 ## Development setup
 
-`deck-ir-vlm` uses [pnpm](https://pnpm.io) and [Vitest](https://vitest.dev), and depends on a local build of [`deck-ir`](https://github.com/darksun113/deck-ir) (wired as `link:../deck-ir`).
+`deck-ir-vlm` uses [pnpm](https://pnpm.io) and [Vitest](https://vitest.dev). Its dependency [`deck-ir`](https://www.npmjs.com/package/deck-ir) is pulled from npm like any other package.
 
 ```bash
-# sibling checkouts: ../deck-ir and ./deck-ir-vlm
-cd ../deck-ir && pnpm install && pnpm build
-cd ../deck-ir-vlm
-corepack enable        # makes the pinned pnpm available
 pnpm install
 pnpm typecheck         # tsc --noEmit
 pnpm test              # vitest run (stub providers — no browser or API key needed)
 pnpm build             # tsup
 ```
+
+> To develop against a local checkout of `deck-ir` instead of the npm release, use a pnpm [override](https://pnpm.io/package_json#pnpmoverrides) or `pnpm link`.
 
 ## Pull request flow
 

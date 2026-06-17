@@ -46,18 +46,13 @@ Bring your own by implementing the interfaces directly (e.g. Playwright renderer
 
 ## Install
 
-`deck-ir-vlm` depends on `deck-ir`. Neither is published to npm yet — install from source:
-
 ```bash
-git clone https://github.com/darksun113/deck-ir.git
-git clone https://github.com/darksun113/deck-ir-vlm.git
-cd deck-ir && pnpm install && pnpm build
-cd ../deck-ir-vlm && pnpm install && pnpm build
+npm i deck-ir-vlm
+# optional — only if you use the bundled screenshot provider:
+npm i puppeteer
 ```
 
-The dependency is wired as `deck-ir: link:../deck-ir` for local development (sibling checkout). To consume `deck-ir-vlm` from another project, point its `deck-ir` dependency at `github:darksun113/deck-ir`.
-
-A vision LLM API key is required at runtime (see below). `puppeteer` is an optional peer dependency, only needed if you use the bundled `puppeteerRenderer`.
+`deck-ir-vlm` depends on [`deck-ir`](https://www.npmjs.com/package/deck-ir), which npm pulls in automatically. A vision LLM API key is required at runtime (see Usage). `puppeteer` is an optional peer dependency, only needed for the bundled `puppeteerRenderer`.
 
 ## Usage
 

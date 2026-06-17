@@ -9,17 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout deck-ir-vlm
-        uses: actions/checkout@v4
-        with:
-          path: deck-ir-vlm
-
-      # deck-ir-vlm depends on deck-ir via `link:../deck-ir`, so check it out as a sibling.
-      - name: Checkout deck-ir (dependency)
-        uses: actions/checkout@v4
-        with:
-          repository: darksun113/deck-ir
-          path: deck-ir
+      - uses: actions/checkout@v4
 
       # Install pnpm directly (avoids corepack's signature-download failure on CI).
       - uses: pnpm/action-setup@v4
@@ -29,25 +19,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: pnpm
 
-      - name: Build deck-ir (dependency)
-        working-directory: deck-ir
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm build
-
+      # deck-ir is pulled from npm as a normal dependency — no sibling checkout needed.
       - name: Install dependencies
-        working-directory: deck-ir-vlm
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        working-directory: deck-ir-vlm
         run: pnpm typecheck
 
       - name: Test
-        working-directory: deck-ir-vlm
         run: pnpm test
 
       - name: Build
-        working-directory: deck-ir-vlm
         run: pnpm build

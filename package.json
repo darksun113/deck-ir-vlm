@@ -18,7 +18,7 @@
   "keywords": ["pptx", "powerpoint", "vlm", "template", "deck-ir", "slides", "llm", "ooxml"],
   "repository": { "type": "git", "url": "git+https://github.com/darksun113/deck-ir-vlm.git" },
   "homepage": "https://github.com/darksun113/deck-ir-vlm#readme",
-  "dependencies": { "deck-ir": "link:../deck-ir" },
+  "dependencies": { "deck-ir": "^0.1.0" },
   "peerDependencies": { "puppeteer": "*" },
   "peerDependenciesMeta": { "puppeteer": { "optional": true } },
   "devDependencies": {
