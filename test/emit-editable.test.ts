@@ -63,7 +63,7 @@ describe("emitEditableSlide", () => {
     const el = makeTextShape("sp1", "标题文字");
     const slide = makeSlide([el]);
     const classification = makeClassification([
-      { token: "text-sp1", category: "body", editable: true },
+      { token: "text-0-sp1", category: "body", editable: true },
     ]);
 
     const { html, textCatalog } = emitEditableSlide(
@@ -78,20 +78,20 @@ describe("emitEditableSlide", () => {
     expect(html).toContain("slide--cover");
 
     // Editable slot present
-    expect(html).toContain("{{text-sp1}}");
+    expect(html).toContain("{{text-0-sp1}}");
     expect(html).toContain('data-cat="body"');
     expect(html).toContain('data-editable="true"');
 
     // text body stored in catalog
-    expect(textCatalog["text-sp1"]).toBeDefined();
-    expect(textCatalog["text-sp1"]).toEqual(el.text);
+    expect(textCatalog["text-0-sp1"]).toBeDefined();
+    expect(textCatalog["text-0-sp1"]).toEqual(el.text);
   });
 
   it("footer-classified text shape → no slot, no data-editable, actual text rendered, not in catalog", () => {
     const el = makeTextShape("sp2", "页脚文字");
     const slide = makeSlide([el]);
     const classification = makeClassification([
-      { token: "text-sp2", category: "footer", editable: false },
+      { token: "text-0-sp2", category: "footer", editable: false },
     ]);
 
     const { html, textCatalog } = emitEditableSlide(
@@ -103,20 +103,20 @@ describe("emitEditableSlide", () => {
     );
 
     // No editable slot for footer
-    expect(html).not.toContain("{{text-sp2}}");
+    expect(html).not.toContain("{{text-0-sp2}}");
     expect(html).not.toContain('data-editable="true"');
 
     // Actual text should be rendered (escaped)
     expect(html).toContain("页脚文字");
 
     // Not in textCatalog
-    expect(textCatalog["text-sp2"]).toBeUndefined();
+    expect(textCatalog["text-0-sp2"]).toBeUndefined();
   });
 
   it("text shape with token absent from classification → rendered as faithful text, not in catalog", () => {
     const el = makeTextShape("sp3", "装饰文字");
     const slide = makeSlide([el]);
-    // classification has NO entry for text-sp3
+    // classification has NO entry for text-0-sp3
     const classification = makeClassification([]);
 
     const { html, textCatalog } = emitEditableSlide(
@@ -128,13 +128,13 @@ describe("emitEditableSlide", () => {
     );
 
     // No slot
-    expect(html).not.toContain("{{text-sp3}}");
+    expect(html).not.toContain("{{text-0-sp3}}");
     expect(html).not.toContain('data-editable="true"');
 
     // Faithful text rendered
     expect(html).toContain("装饰文字");
 
     // Not in textCatalog
-    expect(textCatalog["text-sp3"]).toBeUndefined();
+    expect(textCatalog["text-0-sp3"]).toBeUndefined();
   });
 });

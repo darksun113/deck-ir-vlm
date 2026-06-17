@@ -11,6 +11,7 @@ import {
   type SemanticElement,
 } from "deck-ir";
 import type { CategoryV, PerSlideClassification } from "./types";
+import { slotToken } from "./token";
 
 const CATEGORY_TAG: Record<CategoryV, { editable: boolean; cat: string }> = {
   title:      { editable: true,  cat: 'title' },
@@ -45,7 +46,7 @@ export function emitEditableSlide(
   const textCatalog: Record<string, SemanticTextBody> = {};
   const inner = slide.elements.map((el) => {
     if (el.kind === 'shape' && el.text && hasRenderableText(el.text)) {
-      const token = `text-${el.id}`;                 // MUST match build-vlm-slide's token rule
+      const token = slotToken(classification.slideIdx, el.id); // shared rule — matches build-vlm-slide
       const cls = catByToken.get(token);
       const map = cls ? CATEGORY_TAG[cls.category] : undefined;
       if (map && map.editable) {

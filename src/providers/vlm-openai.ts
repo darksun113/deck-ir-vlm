@@ -43,6 +43,13 @@ export function openaiVlm(cfg: OpenAiVlmConfig): VlmProvider {
       throw new Error(`vlm-openai: ${res.status} ${await res.text().catch(() => "")}`);
     }
     const j = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
-    return j.choices?.[0]?.message?.content ?? "";
+    const reply = j.choices?.[0]?.message?.content;
+    // A 200 with no content (filtered / truncated / a relay returning an error body)
+    // would otherwise surface downstream as a confusing "non-JSON" parse error —
+    // fail here with the actual response so the cause is visible.
+    if (!reply) {
+      throw new Error(`vlm-openai: empty response content — ${JSON.stringify(j).slice(0, 500)}`);
+    }
+    return reply;
   };
 }

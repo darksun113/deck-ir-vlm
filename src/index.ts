@@ -15,9 +15,9 @@ import type { RenderProvider, VlmProvider, EditableTemplate, SlideType } from ".
 export const DECK_IR_VLM_VERSION = "0.1.0";
 
 export interface PptxToTemplateOptions {
-  /** Screenshot a slide's HTML → PNG bytes (e.g. puppeteerRenderer from ./render-puppeteer). */
+  /** Screenshot a slide's HTML → PNG bytes (e.g. puppeteerRenderer from "deck-ir-vlm/render-puppeteer"). */
   render: RenderProvider;
-  /** Multimodal LLM call (e.g. openaiVlm from ./vlm-openai). */
+  /** Multimodal LLM call (e.g. openaiVlm from "deck-ir-vlm/vlm-openai"). */
   vlm: VlmProvider;
   /** Optional model override forwarded to the VlmProvider. */
   model?: string;

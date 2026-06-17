@@ -2,7 +2,8 @@
 // Copyright (C) 2026 Kelvin Gao <mtion@msn.com>
 
 // 按 layoutLabelZh(trim 后)把 N 页聚成 M 组,每组一个 SlideType 的元信息。
-// isTemplate=false 的页(字体说明/版权页)跳过。R4:目前只 trim,同义词合并留 TODO。
+// isTemplate=false 的页(字体说明/版权页)跳过。
+// Grouping is by trimmed label only; merging synonymous labels is future work.
 import type { PerSlideClassification } from "./types";
 
 export interface LabelGroup {

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kelvin Gao <mtion@msn.com>
 
+import type { SemanticTextBody } from "deck-ir";
+
 export interface RenderProvider {
   (html: string, size: { w: number; h: number }): Promise<Uint8Array>;
 }
@@ -37,6 +39,7 @@ export interface SlideType {
 }
 export interface EditableTemplate {
   slideTypeLibrary: SlideType[];
-  textCatalog: Record<string, unknown>;
+  /** token (`text-<slideIdx>-<id>`) → the original text body of that editable slot. */
+  textCatalog: Record<string, SemanticTextBody>;
   metadata: { totalSlideCount: number; selectedSlideCount: number; parserVersion: "deck-ir-vlm/0.1" };
 }
