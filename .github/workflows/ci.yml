@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deck-ir-vlm
+        uses: actions/checkout@v4
+        with:
+          path: deck-ir-vlm
+
+      # deck-ir-vlm depends on deck-ir via `link:../deck-ir`, so check it out as a sibling.
+      - name: Checkout deck-ir (dependency)
+        uses: actions/checkout@v4
+        with:
+          repository: darksun113/deck-ir
+          path: deck-ir
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Build deck-ir (dependency)
+        working-directory: deck-ir
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Install dependencies
+        working-directory: deck-ir-vlm
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        working-directory: deck-ir-vlm
+        run: pnpm typecheck
+
+      - name: Test
+        working-directory: deck-ir-vlm
+        run: pnpm test
+
+      - name: Build
+        working-directory: deck-ir-vlm
+        run: pnpm build
