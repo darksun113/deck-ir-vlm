@@ -8,8 +8,9 @@ import type { PerSlideClassification } from "../src/types";
 
 const resolveMedia: ResolveMedia = () => "";
 
-// Minimal text shape factory
-function makeTextShape(id: string, text: string): SemanticElement {
+// Minimal text shape factory (narrowed to the shape variant so `.text` is accessible).
+type ShapeElement = Extract<SemanticElement, { kind: "shape" }>;
+function makeTextShape(id: string, text: string): ShapeElement {
   return {
     kind: "shape",
     id,
@@ -25,7 +26,7 @@ function makeTextShape(id: string, text: string): SemanticElement {
         { pStyle: "", runs: [{ text, rStyle: "font-size: 40pt" }] },
       ],
     },
-  } as SemanticElement;
+  } as ShapeElement;
 }
 
 // Minimal SemanticSlide factory
