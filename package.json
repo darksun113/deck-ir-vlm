@@ -1,0 +1,30 @@
+{
+  "name": "deck-ir-vlm",
+  "version": "0.1.0",
+  "description": "VLM layer for deck-ir: classify & cluster .pptx slides into editable HTML template layouts.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+    "./render-puppeteer": { "types": "./dist/render-puppeteer.d.ts", "import": "./dist/render-puppeteer.js", "require": "./dist/render-puppeteer.cjs" },
+    "./vlm-openai": { "types": "./dist/vlm-openai.d.ts", "import": "./dist/vlm-openai.js", "require": "./dist/vlm-openai.cjs" }
+  },
+  "files": ["dist", "README.md", "LICENSE", "COMMERCIAL.md", "CHANGELOG.md"],
+  "scripts": { "build": "tsup", "test": "vitest run", "typecheck": "tsc --noEmit" },
+  "keywords": ["pptx", "powerpoint", "vlm", "template", "deck-ir", "slides", "llm", "ooxml"],
+  "repository": { "type": "git", "url": "git+https://github.com/darksun113/deck-ir-vlm.git" },
+  "homepage": "https://github.com/darksun113/deck-ir-vlm#readme",
+  "dependencies": { "deck-ir": "link:../deck-ir" },
+  "peerDependencies": { "puppeteer": "*" },
+  "peerDependenciesMeta": { "puppeteer": { "optional": true } },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "puppeteer": "^24.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.9"
+  }
+}
