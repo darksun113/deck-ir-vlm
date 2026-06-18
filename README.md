@@ -79,6 +79,10 @@ const template = await pptxToTemplate(buffer, {
 
 ### Output shape
 
+![deck-ir-vlm output: each textCatalog token maps to a {{slot}} in the layout's htmlSkeleton](https://raw.githubusercontent.com/darksun113/deck-ir-vlm/main/docs/output-mapping.png)
+
+Editable text (title / subtitle / body) becomes a `{{token}}` slot in the layout's `htmlSkeleton` and its original text is stored in `textCatalog` under the same token; fixed text (footer / logo / decoration) is rendered as-is and never enters the catalog.
+
 Each entry of `slideTypeLibrary` is one layout:
 
 | Field | Meaning |
