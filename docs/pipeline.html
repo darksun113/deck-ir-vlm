@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1180px; height: 540px; background: #fff; font-family: -apple-system, "Segoe UI", "PingFang SC", sans-serif; position: relative; }
+  h1 { position: absolute; top: 20px; left: 0; width: 100%; text-align: center; font-size: 21px; color: #1a1a2e; font-weight: 700; }
+  .box { position: absolute; top: 200px; width: 130px; height: 96px; border: 1px solid #dcdce4; border-radius: 9px; background: #fbfbfd; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .box .bar { height: 22px; line-height: 22px; text-align: center; font-size: 10px; font-weight: 700; color: #fff; letter-spacing: .3px; }
+  .box .body { padding: 8px 7px; text-align: center; }
+  .box .code { font-family: "SF Mono", Menlo, monospace; font-size: 10px; color: #2a2a3a; font-weight: 600; word-break: break-all; line-height: 1.3; }
+  .box .desc { font-size: 9.5px; color: #888; margin-top: 5px; line-height: 1.3; }
+  .b-in  { background: #9a9aa8; } .b-deckir { background: #2f7bff; } .b-render { background: #8b5cf6; }
+  .b-vlm { background: #18a558; } .b-int { background: #f08a24; } .b-out { background: #c79a1e; }
+  .box.out { background: #fffdf3; border-color: #e7d28a; }
+  .arrow { position: absolute; top: 240px; font-size: 18px; color: #b8b8c4; }
+  /* provider injection labels */
+  .prov { position: absolute; top: 70px; width: 162px; height: 54px; border: 1.5px dashed; border-radius: 9px; text-align: center; padding: 7px 6px; background: #fff; }
+  .prov .t { font-size: 11px; font-weight: 700; }
+  .prov .d { font-size: 9.5px; color: #777; margin-top: 3px; font-family: monospace; }
+  .pr-render { left: 344px; border-color: #8b5cf6; } .pr-render .t { color: #8b5cf6; }
+  .pr-vlm { left: 509px; border-color: #18a558; } .pr-vlm .t { color: #18a558; }
+  .down { position: absolute; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; }
+  .dline { position: absolute; top: 124px; height: 76px; border-left: 1.5px dashed; }
+  /* terminal */
+  .term { position: absolute; left: 210px; top: 332px; width: 760px; height: 182px; background: #1e1e2e; border-radius: 9px; padding: 14px 18px; font-family: "SF Mono", Menlo, monospace; font-size: 12px; color: #cdd6f4; line-height: 1.55; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+  .term .p { color: #89b4fa; } .term .g { color: #a6e3a1; } .term .y { color: #f9e2af; } .term .c { color: #7f849c; }
+  .cap { position: absolute; top: 310px; left: 210px; width: 760px; font-size: 11px; color: #999; }
+</style>
+<h1>How <code>pptxToTemplate</code> / <code>examples/extract.mjs</code> works</h1>
+
+<!-- pluggable provider labels -->
+<div class="prov pr-render"><div class="t">RenderProvider</div><div class="d">puppeteerRenderer · or your own</div></div>
+<div class="prov pr-vlm"><div class="t">VlmProvider</div><div class="d">openaiVlm · or your own</div></div>
+<div class="dline" style="left:425px; border-color:#8b5cf6;"></div>
+<div class="down"  style="left:419px; top:194px; border-top:7px solid #8b5cf6;"></div>
+<div class="dline" style="left:590px; border-color:#18a558;"></div>
+<div class="down"  style="left:584px; top:194px; border-top:7px solid #18a558;"></div>
+
+<!-- pipeline -->
+<div class="box" style="left:30px"><div class="bar b-in">INPUT</div><div class="body"><div class="code">.pptx</div><div class="desc">N slides</div></div></div>
+<div class="box" style="left:195px"><div class="bar b-deckir">deck-ir</div><div class="body"><div class="code">parse</div><div class="desc">→ semantic<br>slides + media</div></div></div>
+<div class="box" style="left:360px"><div class="bar b-render">render</div><div class="body"><div class="code">HTML→PNG</div><div class="desc">screenshot<br>each slide</div></div></div>
+<div class="box" style="left:525px"><div class="bar b-vlm">VLM</div><div class="body"><div class="code">classify</div><div class="desc">label +<br>token cats</div></div></div>
+<div class="box" style="left:690px"><div class="bar b-int">group</div><div class="body"><div class="code">cluster</div><div class="desc">by layout<br>label</div></div></div>
+<div class="box" style="left:855px"><div class="bar b-int">emit</div><div class="body"><div class="code">editable</div><div class="desc">htmlSkeleton<br>+ {{token}}</div></div></div>
+<div class="box out" style="left:1020px"><div class="bar b-out">OUTPUT</div><div class="body"><div class="code">Template</div><div class="desc">slideTypeLibrary<br>+ textCatalog</div></div></div>
+
+<div class="arrow" style="left:166px">→</div>
+<div class="arrow" style="left:331px">→</div>
+<div class="arrow" style="left:496px">→</div>
+<div class="arrow" style="left:661px">→</div>
+<div class="arrow" style="left:826px">→</div>
+<div class="arrow" style="left:991px">→</div>
+
+<!-- what extract.mjs produces -->
+<div class="cap">Running the CLI prints the discovered layout library and writes the full <code>EditableTemplate</code> JSON:</div>
+<div class="term">
+<div><span class="c">$</span> <span class="p">node examples/extract.mjs deck.pptx template.json</span></div>
+<div>slides=<span class="y">9</span>  layouts=<span class="y">5</span>  catalogTokens=<span class="y">14</span></div>
+<div>&nbsp;&nbsp;- <span class="g">layout-1-封面</span>    ×1&nbsp;&nbsp;&nbsp;editableSlots=2</div>
+<div>&nbsp;&nbsp;- <span class="g">layout-2-目录</span>    ×1&nbsp;&nbsp;&nbsp;editableSlots=7</div>
+<div>&nbsp;&nbsp;- <span class="g">layout-3-过渡页</span>  ×3&nbsp;&nbsp;&nbsp;editableSlots=3</div>
+<div>&nbsp;&nbsp;- <span class="g">layout-4-正文</span>    ×3&nbsp;&nbsp;&nbsp;editableSlots=1</div>
+<div>&nbsp;&nbsp;- <span class="g">layout-5-结尾页</span>  ×1&nbsp;&nbsp;&nbsp;editableSlots=1</div>
+<div class="c">→ wrote template.json</div>
+</div>

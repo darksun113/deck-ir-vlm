@@ -104,6 +104,10 @@ import { buildVlmSlide, classify, clusterByLabelZh, emitEditableSlide } from "de
 
 ## Example / CLI
 
+`pptxToTemplate` runs the pipeline below — parse (deck-ir) → screenshot → VLM classify → cluster → editable emit — with the renderer and the LLM injected as providers:
+
+![pptxToTemplate pipeline: parse → render → classify → cluster → emit → EditableTemplate, with RenderProvider and VlmProvider as the two pluggable steps](https://raw.githubusercontent.com/darksun113/deck-ir-vlm/main/docs/pipeline.png)
+
 ```bash
 OPENAI_BASE_URL=https://api.openai.com/v1 \
 OPENAI_API_KEY=sk-... \
@@ -111,7 +115,15 @@ MODEL=gpt-4o \
 node examples/extract.mjs deck.pptx template.json
 ```
 
-It prints the discovered layout library and writes the full `EditableTemplate` JSON.
+The CLI prints the discovered layout library — one line per layout with its `usageCount` and editable-slot count — and writes the full `EditableTemplate` JSON to the output path:
+
+```
+slides=9  layouts=5  catalogTokens=14
+  - layout-1-封面    ×1   editableSlots=2
+  - layout-2-目录    ×1   editableSlots=7
+  ...
+→ wrote template.json
+```
 
 ## Requires a vision LLM
 
